@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rivers School</title>
+  <style>
+    :root{
+      --bg:#f4efe7;
+      --paper:#fffaf2;
+      --ink:#2f2a24;
+      --muted:#74685d;
+      --brown:#6f4e37;
+      --dark:#3b2a1f;
+      --tan:#c9a97a;
+      --line:#dfd2c2;
+      --green:#596b55;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+
+    .topbar{
+      background:var(--dark);
+      color:white;
+      padding:14px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:sticky;
+      top:0;
+      z-index:10;
+      box-shadow:0 2px 8px rgba(0,0,0,.12);
+    }
+
+    .brand{
+      font-size:1.2rem;
+      font-weight:700;
+      letter-spacing:.04em;
+    }
+
+    .nav{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .nav button{
+      border:1px solid rgba(255,255,255,.25);
+      background:transparent;
+      color:white;
+      padding:9px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font:inherit;
+    }
+
+    .nav button:hover,
+    .nav button.active{
+      background:white;
+      color:var(--dark);
+    }
+
+    .wrap{
+      max-width:1120px;
+      margin:auto;
+      padding:34px 20px 56px;
+    }
+
+    .hero{
+      background:
+        linear-gradient(rgba(59,42,31,.72), rgba(59,42,31,.72)),
+        linear-gradient(135deg,#8f735c,#5f4938);
+      color:white;
+      border-radius:22px;
+      padding:54px 34px;
+      margin-bottom:28px;
+      box-shadow:0 10px 25px rgba(62,47,34,.12);
+    }
+
+    .hero .eyebrow{
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-size:.78rem;
+      opacity:.85;
+      margin-bottom:8px;
+    }
+
+    .hero h1{
+      font-size:clamp(2.2rem,6vw,4.6rem);
+      margin:0 0 12px;
+      line-height:.95;
+    }
+
+    .hero p{
+      max-width:700px;
+      font-size:1.08rem;
+      line-height:1.6;
+      margin:0;
+      color:#f3eadf;
+    }
+
+    .section-title{
+      margin:18px 0 14px;
+      font-size:1.55rem;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .card{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:24px;
+      cursor:pointer;
+      transition:.18s ease;
+      box-shadow:0 7px 20px rgba(72,50,34,.06);
+      min-height:230px;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 12px 26px rgba(72,50,34,.11);
+    }
+
+    .icon{
+      font-size:2.1rem;
+      margin-bottom:14px;
+    }
+
+    .card h3{
+      margin:0 0 8px;
+      font-size:1.45rem;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      flex:1;
+    }
+
+    .card .open{
+      margin-top:18px;
+      color:var(--brown);
+      font-weight:700;
+      font-size:.94rem;
+    }
+
+    .panel{
+      display:none;
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:28px;
+      margin-top:18px;
+      box-shadow:0 7px 20px rgba(72,50,34,.06);
+    }
+
+    .panel.active{display:block}
+
+    .panel h2{
+      margin-top:0;
+      font-size:2rem;
+    }
+
+    .placeholder-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .placeholder{
+      border:1px dashed #c6b49e;
+      border-radius:14px;
+      padding:18px;
+      background:#fffdf9;
+    }
+
+    .placeholder strong{
+      display:block;
+      margin-bottom:5px;
+    }
+
+    .placeholder span{
+      color:var(--muted);
+      font-size:.94rem;
+    }
+
+    .utility{
+      display:grid;
+      grid-template-columns:1.3fr .7fr;
+      gap:18px;
+      margin-top:24px;
+    }
+
+    .box{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:22px;
+    }
+
+    .box h3{margin-top:0}
+
+    .help-buttons{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .help-buttons button{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      color:var(--ink);
+    }
+
+    .progress{
+      height:12px;
+      border-radius:999px;
+      overflow:hidden;
+      background:#eadfd2;
+      margin-top:12px;
+    }
+
+    .progress > div{
+      width:0%;
+      height:100%;
+      background:var(--green);
+    }
+
+    .small{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.5;
+    }
+
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:.88rem;
+      padding-top:34px;
+    }
+
+    @media (max-width:800px){
+      .cards{grid-template-columns:1fr}
+      .utility{grid-template-columns:1fr}
+      .placeholder-grid{grid-template-columns:1fr}
+      .topbar{align-items:flex-start; gap:12px; flex-direction:column}
+      .hero{padding:38px 24px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">RIVERS SCHOOL</div>
+    <nav class="nav">
+      <button class="active" onclick="showHome(this)">Home</button>
+      <button onclick="showPanel('horse', this)">Horse Science</button>
+      <button onclick="showPanel('finance', this)">Finance & Business</button>
+      <button onclick="showPanel('career', this)">Career Planning</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="home">
+      <div class="hero">
+        <div class="eyebrow">High School Learning Hub</div>
+        <h1>Rivers School</h1>
+        <p>A practical learning space built around horses, real-world money skills, business, and planning for life after high school.</p>
+      </div>
+
+      <h2 class="section-title">Choose a Section</h2>
+      <div class="cards">
+        <article class="card" onclick="showPanel('horse')">
+          <div class="icon">🐴</div>
+          <h3>Horse Science</h3>
+          <p>Equine science, care, management, and rodeo-horse knowledge. Lessons will be added later.</p>
+          <div class="open">Open section →</div>
+        </article>
+
+        <article class="card" onclick="showPanel('finance')">
+          <div class="icon">💵</div>
+          <h3>Finance & Business</h3>
+          <p>Money, budgeting, business basics, and practical financial skills. Lessons will be added later.</p>
+          <div class="open">Open section →</div>
+        </article>
+
+        <article class="card" onclick="showPanel('career')">
+          <div class="icon">🧭</div>
+          <h3>Career Planning</h3>
+          <p>Career exploration, trades, work options, and planning for life after graduation. Lessons will be added later.</p>
+          <div class="open">Open section →</div>
+        </article>
+      </div>
+
+      <div class="utility">
+        <section class="box">
+          <h3>Rivers Help</h3>
+          <p class="small">A simple help area for when a lesson gets added later. These buttons are placeholders for now.</p>
+          <div class="help-buttons">
+            <button onclick="alert('Help tools will be connected after the curriculum is built.')">I don’t understand</button>
+            <button onclick="alert('Help tools will be connected after the curriculum is built.')">Give me an example</button>
+            <button onclick="alert('Help tools will be connected after the curriculum is built.')">Help without giving the answer</button>
+          </div>
+        </section>
+
+        <section class="box">
+          <h3>Progress</h3>
+          <p class="small">Curriculum has not been added yet.</p>
+          <div class="progress"><div></div></div>
+          <p class="small">0% complete</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="horse" class="panel">
+      <h2>🐴 Horse Science</h2>
+      <p class="small">This section is ready for curriculum, but no lessons have been added yet.</p>
+      <div class="placeholder-grid">
+        <div class="placeholder"><strong>Weeks</strong><span>Empty placeholder</span></div>
+        <div class="placeholder"><strong>Printables</strong><span>Empty placeholder</span></div>
+        <div class="placeholder"><strong>Videos</strong><span>Empty placeholder</span></div>
+        <div class="placeholder"><strong>Barn Activities</strong><span>Empty placeholder</span></div>
+      </div>
+    </section>
+
+    <section id="finance" class="panel">
+      <h2>💵 Finance & Business</h2>
+      <p class="small">This section is ready for curriculum, but no lessons have been added yet.</p>
+      <div class="placeholder-grid">
+        <div class="placeholder"><strong>Weeks</strong><span>Empty placeholder</span></div>
+        <div class="placeholder"><strong>Worksheets</strong><span>Empty placeholder</span></div>
+        <div class="placeholder"><strong>Business Projects</strong><span>Empty placeholder</span></div>
+        <div class="placeholder"><strong>Resources</strong><span>Empty placeholder</span></div>
+      </div>
+    </section>
+
+    <section id="career" class="panel">
+      <h2>🧭 Career Planning</h2>
+      <p class="small">This section is ready for curriculum, but no lessons have been added yet.</p>
+      <div class="placeholder-grid">
+        <div class="placeholder"><strong>Career Interests</strong><span>Empty placeholder</span></div>
+        <div class="placeholder"><strong>Trade & School Options</strong><span>Empty placeholder</span></div>
+        <div class="placeholder"><strong>Resume & Applications</strong><span>Empty placeholder</span></div>
+        <div class="placeholder"><strong>1-Year & 5-Year Plan</strong><span>Empty placeholder</span></div>
+      </div>
+    </section>
+
+    <div class="footer">Rivers School • Website Shell Only • Curriculum Coming Later</div>
+  </main>
+
+  <script>
+    function setActive(button){
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      if(button) button.classList.add('active');
+    }
+
+    function showHome(button){
+      document.getElementById('home').style.display='block';
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      setActive(button);
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function showPanel(id, button){
+      document.getElementById('home').style.display='none';
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      if(button){
+        setActive(button);
+      } else {
+        const map = {horse:1, finance:2, career:3};
+        const buttons = document.querySelectorAll('.nav button');
+        setActive(buttons[map[id]]);
+      }
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
